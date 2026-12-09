@@ -272,8 +272,8 @@ the status codes 409 and 422. Do not re-implement them.
 
 ### Verify
 
-- [ ] Bruno, folder `Step 1 - Accounts`: every test is green
-- [ ] Adminer, table `app_user`, *Select data*: the `password_hash` of `alice@test.org` starts with `$2a$`, never `secret123`
+- [x] Bruno, folder `Step 1 - Accounts`: every test is green
+- [x] Adminer, table `app_user`, *Select data*: the `password_hash` of `alice@test.org` starts with `$2a$`, never `secret123`
 
 <details>
 <summary><strong>If you are stuck</strong></summary>

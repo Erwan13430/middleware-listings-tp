@@ -1,0 +1,53 @@
+# =====================================================================
+#  v1.0.1 - identity columns on `app_user`
+#  Additive migration: v1.0 declared only `id`; this adds the identity
+#  fields exercised by Step 1 (User Accounts). Do NOT edit v1.0.
+#
+#  (Listing columns are added by the student: v1.0.2-listing.yaml in
+#   Step 2, v1.1-v2-fields.yaml in Step 5 - see db.changelog-master.yaml.)
+# =====================================================================
+databaseChangeLog:
+
+  - changeSet:
+      id: v1.0.2-1
+      author: Tounes-3220
+      changes:
+        - addColumn:
+            tableName: listing
+            columns:
+              - column:
+                  name: title
+                  type: VARCHAR(120)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: description
+                  type: VARCHAR(2000)
+              - column:
+                  name: price
+                  type: NUMERIC(10,2)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: category
+                  type: VARCHAR(32)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: creation_date
+                  type: TIMESTAMP
+                  constraints:
+                    nullable: false
+              - column:
+                  name: active
+                  type: BOOLEAN
+                  constraints:
+                    nullable: false
+                    defaultValueBoolean: true
+              - column:
+                  name: user_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+                    # uniqueness is enforced by UserServiceImpl (409); a DB unique
+                    # constraint is optional, in a NEW changeSet (never here)
