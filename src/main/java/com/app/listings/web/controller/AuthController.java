@@ -1,9 +1,19 @@
 package com.app.listings.web.controller;
 
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+
+import com.app.listings.application.service.UserService;
+import com.app.listings.domain.entity.User;
+import com.app.listings.web.dto.UserRequestDto;
+import com.app.listings.web.dto.UserResponseDto;
+
+import io.swagger.v3.oas.annotations.parameters.RequestBody;
+import jakarta.validation.Valid;
 
 /**
  * AUTH controller - non-versioned endpoints.
@@ -20,9 +30,17 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/auth")
 public class AuthController {
 
+    private final UserService userService;
+
+    public AuthController(UserService userService) {
+        this.userService = userService;
+    }
+
     @PostMapping("/register")
-    public Object register() {
-        throw new UnsupportedOperationException("Not implemented yet - exercise.md Step 1");
+    public ResponseEntity<UserResponseDto> register(@Valid @RequestBody UserRequestDto dto) {
+        User user = userService.register(dto);
+        return ResponseEntity.status(HttpStatus.CREATED).body(UserResponseDto.from(user));
+        // throw new UnsupportedOperationException("Not implemented yet - exercise.md Step 1");
     }
 
     @GetMapping("/me")
