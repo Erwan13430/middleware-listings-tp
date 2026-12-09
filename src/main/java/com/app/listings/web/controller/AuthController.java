@@ -11,6 +11,7 @@ import com.app.listings.application.service.UserService;
 import com.app.listings.domain.entity.User;
 import com.app.listings.web.dto.UserRequestDto;
 import com.app.listings.web.dto.UserResponseDto;
+import org.springframework.security.core.Authentication;
 
 import io.swagger.v3.oas.annotations.parameters.RequestBody;
 import jakarta.validation.Valid;
@@ -44,7 +45,9 @@ public class AuthController {
     }
 
     @GetMapping("/me")
-    public Object me() {
-        throw new UnsupportedOperationException("Not implemented yet - exercise.md Step 1");
+    public UserResponseDto me(Authentication auth) {
+        User user = userService.findByEmail(auth.getName());
+        return UserResponseDto.from(user);
+        //throw new UnsupportedOperationException("Not implemented yet - exercise.md Step 1");
     }
 }
