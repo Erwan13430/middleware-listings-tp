@@ -1,9 +1,21 @@
 package com.app.listings.web.controller;
 
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
+
+import com.app.listings.application.service.UserService;
+import com.app.listings.domain.entity.User;
+import com.app.listings.web.dto.UserRequestDto;
+import com.app.listings.web.dto.UserResponseDto;
+import org.springframework.security.core.Authentication;
+
+import org.springframework.web.bind.annotation.RequestBody;
+import jakarta.validation.Valid;
 
 /**
  * AUTH controller - non-versioned endpoints.
@@ -20,13 +32,24 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/auth")
 public class AuthController {
 
+    private final UserService userService;
+
+    public AuthController(UserService userService) {
+        this.userService = userService;
+    }
+
     @PostMapping("/register")
-    public Object register() {
-        throw new UnsupportedOperationException("Not implemented yet - exercise.md Step 1");
+    @ResponseStatus(HttpStatus.CREATED)
+    public UserResponseDto register(@Valid @RequestBody UserRequestDto dto) {
+        User user = userService.register(dto);
+        return UserResponseDto.from(user);
+        // throw new UnsupportedOperationException("Not implemented yet - exercise.md Step 1");
     }
 
     @GetMapping("/me")
-    public Object me() {
-        throw new UnsupportedOperationException("Not implemented yet - exercise.md Step 1");
+    public UserResponseDto me(Authentication auth) {
+        User user = userService.findByEmail(auth.getName());
+        return UserResponseDto.from(user);
+        //throw new UnsupportedOperationException("Not implemented yet - exercise.md Step 1");
     }
 }
