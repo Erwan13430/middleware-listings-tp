@@ -5,6 +5,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.app.listings.application.service.UserService;
@@ -13,7 +14,7 @@ import com.app.listings.web.dto.UserRequestDto;
 import com.app.listings.web.dto.UserResponseDto;
 import org.springframework.security.core.Authentication;
 
-import io.swagger.v3.oas.annotations.parameters.RequestBody;
+import org.springframework.web.bind.annotation.RequestBody;
 import jakarta.validation.Valid;
 
 /**
@@ -38,9 +39,10 @@ public class AuthController {
     }
 
     @PostMapping("/register")
-    public ResponseEntity<UserResponseDto> register(@Valid @RequestBody UserRequestDto dto) {
+    @ResponseStatus(HttpStatus.CREATED)
+    public UserResponseDto register(@Valid @RequestBody UserRequestDto dto) {
         User user = userService.register(dto);
-        return ResponseEntity.status(HttpStatus.CREATED).body(UserResponseDto.from(user));
+        return UserResponseDto.from(user);
         // throw new UnsupportedOperationException("Not implemented yet - exercise.md Step 1");
     }
 
