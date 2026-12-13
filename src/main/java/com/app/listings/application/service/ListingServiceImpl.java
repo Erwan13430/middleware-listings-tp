@@ -3,6 +3,12 @@ package com.app.listings.application.service;
 import com.app.listings.domain.entity.Listing;
 import org.springframework.stereotype.Service;
 
+import java.time.Instant;
+import java.time.temporal.ChronoUnit;
+
+import com.app.listings.domain.repository.ListingRepository;
+import com.app.listings.web.dto.ListingRequestDto;
+
 /**
  * ListingService implementation.
  * To be completed according to exercise.md (Steps 2-3 - CRUD & security,
@@ -11,10 +17,29 @@ import org.springframework.stereotype.Service;
 @Service
 public class ListingServiceImpl implements ListingService {
 
-    @Override
-    public Listing create(Long ownerId, Object dto) {
-        throw new UnsupportedOperationException("Not implemented yet");
+    private final ListingRepository listingRepository;
+    private final UserService userService;
+
+    public ListingServiceImpl(ListingRepository listingRepository, UserService userService) {
+        this.listingRepository = listingRepository;
+        this.userService = userService;
     }
+
+    @Override
+    public Listing create(Long ownerId, ListingRequestDto dto) {
+        Listing listing = new Listing()
+                .withTitle(dto.getTitle())
+                .withDescription(dto.getDescription())
+                .withPrice(dto.getPrice())
+                .withCategory(dto.getCategory())
+                .withOwner(userService.findById(ownerId))
+                .withCreationDate(Instant.now().truncatedTo(ChronoUnit.MICROS))
+                .withActiveState(true);
+
+        return listingRepository.save(listing);
+        //throw new UnsupportedOperationException("Not implemented yet");
+    }
+
 
     @Override
     public Listing findById(Long id, Long requestingUserId) {
