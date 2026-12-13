@@ -1,5 +1,10 @@
 package com.app.listings.web.dto;
 
+import java.math.BigDecimal;
+import java.time.Instant;
+
+import com.app.listings.domain.Category;
+import com.app.listings.domain.entity.Listing;
 /**
  * RESPONSE (output) DTO for a listing.
  * To be completed: fields, getters and fluent setters (returning `this`).
@@ -10,4 +15,47 @@ package com.app.listings.web.dto;
  *    included only for the owner)
  */
 public class ListingResponseDto {
+    private final Long id;
+    private final String title;
+    private final String description;
+    private final BigDecimal price;
+    private final Category category;
+    private final Instant creationDate;
+
+    private ListingResponseDto(Listing listing) {
+        this.id = listing.getId();
+        this.title = listing.getTitle();
+        this.description = listing.getDescription();
+        this.price = listing.getPrice();
+        this.category = listing.getCategory();
+        this.creationDate = listing.getCreationDate();
+    }
+
+    public static ListingResponseDto from(Listing listing) {
+        return new ListingResponseDto(listing);
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public String getTitle() {
+        return title;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public BigDecimal getPrice() {
+        return price;
+    }
+
+    public Category getCategory() {
+        return category;
+    }
+
+    public Instant getCreationDate() {
+        return creationDate;
+    }
 }
