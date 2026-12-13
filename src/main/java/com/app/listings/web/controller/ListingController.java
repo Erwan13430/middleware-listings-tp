@@ -6,6 +6,15 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+import java.net.URI;
+import java.security.Principal;
+
+import com.app.listings.application.service.ListingService;
+import com.app.listings.application.service.UserService;
+import com.app.listings.domain.entity.Listing;
+import jakarta.validation.Valid;
+import org.springframework.http.ResponseEntity;
+
 /**
  * LISTINGS controller - base version (before versioning).
  *
@@ -25,12 +34,24 @@ import java.util.List;
 public class ListingController {
 
     /* TODO: inject the listing service + the current-user service */
+    private final ListingService listingService;
+    private final UserService userService;
+
+    public ListingController(ListingService listingService, UserService userService) {
+        this.listingService = listingService;
+        this.userService = userService;
+    }
 
     @PostMapping
-    @ResponseStatus(org.springframework.http.HttpStatus.CREATED)
-    public ListingResponseDto create(@RequestBody ListingRequestDto request) {
+    public ResponseEntity<ListingResponseDto> create(@Valid @RequestBody ListingRequestDto request, Principal principal) {
         // TODO: implement the call to the business service
-        throw new UnsupportedOperationException("Not implemented yet");
+        Long ownerId = userService.findByEmail(principal.getName()).getId();
+        Listing listing = listingService.create(ownerId, request);
+        URI location = URI.create("/listings/" + listing.getId());
+
+        return ResponseEntity.created(location)
+                .body(ListingResponseDto.from(listing));
+        //throw new UnsupportedOperationException("Not implemented yet");
     }
 
     @GetMapping
