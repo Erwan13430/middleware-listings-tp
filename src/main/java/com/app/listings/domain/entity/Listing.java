@@ -76,11 +76,39 @@ public class Listing {
         return this;
     }
 
-    protected Listing() {
+    public Listing() {
     }
 
     public Long getId() {
         return id;
+    }
+
+    public String getTitle() {
+        return title;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public BigDecimal getPrice() {
+        return price;
+    }
+
+    public Category getCategory() {
+        return category;
+    }
+
+    public Instant getCreationDate() {
+        return creationDate;
+    }
+
+    public boolean isActive() {
+        return active;
+    }
+
+    public User getOwner() {
+        return owner;
     }
 
 }
