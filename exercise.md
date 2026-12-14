@@ -1108,7 +1108,7 @@ deprecation headers tell V1 clients, in a machine-readable way, when V1 ends.
 
 ### Verify
 
-- [ ] Bruno, folder `Step 6a - Versioning`: every test is green (`Unknown version - 400`: `?version=V99` → **400**, a problem detail with `availableVersions`)
+- [x] Bruno, folder `Step 6a - Versioning`: every test is green (`Unknown version - 400`: `?version=V99` → **400**, a problem detail with `availableVersions`)
 
 <details>
 <summary><strong>If you are stuck</strong></summary>
