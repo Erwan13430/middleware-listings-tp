@@ -8,6 +8,7 @@ import java.time.temporal.ChronoUnit;
 
 import com.app.listings.domain.repository.ListingRepository;
 import com.app.listings.web.dto.ListingRequestDto;
+import com.app.listings.domain.exception.ResourceNotFoundException;
 
 /**
  * ListingService implementation.
@@ -44,7 +45,7 @@ public class ListingServiceImpl implements ListingService {
 
     @Override
     public Listing findById(Long id, Long requestingUserId) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return listingRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Listing with id " + id + " not found"));
     }
 
     @Override
