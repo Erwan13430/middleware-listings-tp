@@ -10,6 +10,12 @@ import com.app.listings.domain.repository.ListingRepository;
 import com.app.listings.web.dto.ListingRequestDto;
 import com.app.listings.domain.exception.ResourceNotFoundException;
 
+import java.math.BigDecimal;
+
+import com.app.listings.domain.Category;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+
 /**
  * ListingService implementation.
  * To be completed according to exercise.md (Steps 2-3 - CRUD & security,
@@ -39,13 +45,17 @@ public class ListingServiceImpl implements ListingService {
                 .withActiveState(true);
 
         return listingRepository.save(listing);
-        //throw new UnsupportedOperationException("Not implemented yet");
     }
 
 
     @Override
     public Listing findById(Long id, Long requestingUserId) {
         return listingRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Listing with id " + id + " not found"));
+    }
+
+    @Override
+    public Page<Listing> list(Category category, BigDecimal maxPrice, Pageable pageable) {
+        return listingRepository.search(category, maxPrice, pageable);
     }
 
     @Override

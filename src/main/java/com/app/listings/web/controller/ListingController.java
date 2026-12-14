@@ -4,7 +4,12 @@ import com.app.listings.web.dto.ListingRequestDto;
 import com.app.listings.web.dto.ListingResponseDto;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
+import java.math.BigDecimal;
+
+import com.app.listings.domain.Category;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
 
 import java.net.URI;
 import java.security.Principal;
@@ -55,8 +60,8 @@ public class ListingController {
     }
 
     @GetMapping
-    public List<ListingResponseDto> list() {
-        throw new UnsupportedOperationException("Not implemented yet");
+    public Page<ListingResponseDto> list(@RequestParam(name = "category", required = false) Category category, @RequestParam(name = "maxPrice", required = false) BigDecimal maxPrice, @PageableDefault(size = 20) Pageable pageable) {
+        return listingService.list(category, maxPrice, pageable).map(ListingResponseDto::from);
     }
 
     @GetMapping("/{id}")

@@ -1,8 +1,15 @@
 package com.app.listings.domain.repository;
 
-import com.app.listings.domain.entity.Listing;
-import org.springframework.data.jpa.repository.JpaRepository;
+import java.math.BigDecimal;
 
+import com.app.listings.domain.Category;
+import com.app.listings.domain.entity.Listing;
+
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 /**
  * Listing repository. Only JpaRepository is exposed by the skeleton.
  * Add your domain-specific queries here (e.g. findByCategory,
@@ -11,4 +18,13 @@ import org.springframework.data.jpa.repository.JpaRepository;
  */
 public interface ListingRepository extends JpaRepository<Listing, Long> {
     // TODO: add your specific queries.
+    @Query("""
+            SELECT listing FROM Listing listing
+            WHERE (:category IS NULL OR listing.category = :category)
+              AND (:maxPrice IS NULL OR listing.price <= :maxPrice)
+            """)
+    Page<Listing> search(
+            @Param("category") Category category,
+            @Param("maxPrice") BigDecimal maxPrice,
+            Pageable pageable);
 }

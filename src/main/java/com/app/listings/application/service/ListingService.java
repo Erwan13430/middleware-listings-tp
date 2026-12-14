@@ -4,6 +4,12 @@ import com.app.listings.domain.entity.Listing;
 
 import com.app.listings.web.dto.ListingRequestDto;
 
+import java.math.BigDecimal;
+
+import com.app.listings.domain.Category;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+
 /**
  * Listing service - application port.
  * Implement the business logic:
@@ -18,6 +24,8 @@ public interface ListingService {
     Listing create(Long ownerId, ListingRequestDto dto);
 
     Listing findById(Long id, Long requestingUserId);
+
+    Page<Listing> list(Category category, BigDecimal maxPrice, Pageable pageable);
 
     Listing update(Long id, Long requestingUserId, ListingRequestDto dto);
 

@@ -669,7 +669,7 @@ APIs answer 204 again, both choices exist.
 
 ### Verify
 
-- [ ] Bruno, folder `Step 2d - Delete`: every test is green
+- [x] Bruno, folder `Step 2d - Delete`: every test is green
 
 <details>
 <summary><strong>If you are stuck</strong></summary>
@@ -739,7 +739,7 @@ flowchart LR
 
 ### Verify
 
-- [ ] Bruno, folder `Step 2e - Search`: every test is green
+- [x] Bruno, folder `Step 2e - Search`: every test is green
 
 <details>
 <summary><strong>If you are stuck</strong></summary>
