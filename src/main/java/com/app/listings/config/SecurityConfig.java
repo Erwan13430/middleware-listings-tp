@@ -13,6 +13,9 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 
+import org.springframework.http.HttpMethod;
+import org.springframework.security.config.http.SessionCreationPolicy;
+
 /**
  * Basic security — PROVIDED skeleton (see exercise.md Step 1, hint).
  *
@@ -82,13 +85,19 @@ public class SecurityConfig {
             HttpSecurity http,
             DaoAuthenticationProvider daoAuthenticationProvider) throws Exception {
         http
-            .authenticationProvider(daoAuthenticationProvider)
-            .csrf(csrf -> csrf.disable())
-            .httpBasic(basic -> {})
-            .authorizeHttpRequests(auth -> auth
-                .requestMatchers("/auth/register", "/actuator/**", "/v3/api-docs/**",
-                                 "/swagger-ui/**", "/swagger-ui.html").permitAll()
-                .anyRequest().authenticated());
+                .authenticationProvider(daoAuthenticationProvider)
+                .csrf(csrf -> csrf.disable())
+                .httpBasic(basic -> {})
+                .sessionManagement(session ->
+                        session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+                .authorizeHttpRequests(auth -> auth
+                        .requestMatchers("/auth/register", "/actuator/**", "/v3/api-docs/**",
+                                "/swagger-ui/**", "/swagger-ui.html").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/listings", "/listings/**").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/listings", "/listings/**").hasRole("SELLER")
+                        .requestMatchers(HttpMethod.PUT, "/listings", "/listings/**").hasRole("SELLER")
+                        .requestMatchers(HttpMethod.DELETE, "/listings", "/listings/**").hasRole("SELLER")
+                        .anyRequest().authenticated());
         return http.build();
     }
 }
