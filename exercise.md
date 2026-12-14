@@ -1037,9 +1037,9 @@ flowchart LR
 
 ### Verify
 
-- [ ] Bruno, folder `Step 5 - V2 columns`: every test is green
-- [ ] Adminer, table `listing`, *Show structure*: the 7 new columns, all nullable
-- [ ] Restart on the existing data, then the Bruno folders `Step 2a` to `Step 3` are still green ([`docs/verification.md` §2](docs/verification.md))
+- [x] Bruno, folder `Step 5 - V2 columns`: every test is green
+- [x] Adminer, table `listing`, *Show structure*: the 7 new columns, all nullable
+- [x] Restart on the existing data, then the Bruno folders `Step 2a` to `Step 3` are still green ([`docs/verification.md` §2](docs/verification.md))
 
 <details>
 <summary><strong>If you are stuck</strong></summary>
