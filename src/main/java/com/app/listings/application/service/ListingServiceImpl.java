@@ -16,6 +16,8 @@ import com.app.listings.domain.Category;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
+import org.springframework.security.access.AccessDeniedException;
+
 /**
  * ListingService implementation.
  * To be completed according to exercise.md (Steps 2-3 - CRUD & security,
@@ -50,30 +52,45 @@ public class ListingServiceImpl implements ListingService {
 
     @Override
     public Listing findById(Long id, Long requestingUserId) {
-        return listingRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Listing with id " + id + " not found"));
+        return listingRepository.findById(id).filter(listing -> listing.isActive()
+                        || listing.getOwner().getId().equals(requestingUserId))
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        "Listing with id " + id + " not found"));
     }
 
     @Override
-    public Page<Listing> list(Category category, BigDecimal maxPrice, Pageable pageable) {
-        return listingRepository.search(category, maxPrice, pageable);
+    public Page<Listing> list(Category category, BigDecimal maxPrice, Long requestingUserId, Pageable pageable) {
+        return listingRepository.search(category, maxPrice, requestingUserId, pageable);
     }
 
     @Override
     public Listing update(Long id, Long requestingUserId, ListingRequestDto dto) {
-        Listing listing = findById(id, requestingUserId).withTitle(dto.getTitle()).withDescription(dto.getDescription()).withPrice(dto.getPrice()).withCategory(dto.getCategory());
+        Listing listing = findById(id, requestingUserId);
+        requireOwner(listing, requestingUserId);
+
+        listing.withTitle(dto.getTitle())
+                .withDescription(dto.getDescription())
+                .withPrice(dto.getPrice())
+                .withCategory(dto.getCategory());
 
         if (dto.getActive() != null) {
             listing.withActiveState(dto.getActive());
         }
 
         return listingRepository.save(listing);
-        //throw new UnsupportedOperationException("Not implemented yet");
     }
 
 
     @Override
     public void delete(Long id, Long requestingUserId) {
         Listing listing = findById(id, requestingUserId);
+        requireOwner(listing, requestingUserId);
         listingRepository.delete(listing);
+    }
+
+    private void requireOwner(Listing listing, Long requestingUserId) {
+        if (!listing.getOwner().getId().equals(requestingUserId)) {
+            throw new AccessDeniedException("Only the owner can modify or delete this listing");
+        }
     }
 }

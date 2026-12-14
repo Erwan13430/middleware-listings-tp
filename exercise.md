@@ -860,8 +860,8 @@ flowchart LR
 
 ### Verify
 
-- [ ] Bruno, folder `Step 3 - Access rules`: every test is green (one request per cell of the table, the hidden listing, no session cookie)
-- [ ] Bruno, folders `Step 2a - Create` to `Step 2e - Search`: still green (they run as alice, the owner)
+- [x] Bruno, folder `Step 3 - Access rules`: every test is green (one request per cell of the table, the hidden listing, no session cookie)
+- [x] Bruno, folders `Step 2a - Create` to `Step 2e - Search`: still green (they run as alice, the owner)
 
 <details>
 <summary><strong>If you are stuck</strong></summary>

@@ -60,17 +60,28 @@ public class ListingController {
     }
 
     @GetMapping
-    public Page<ListingResponseDto> list(@RequestParam(name = "category", required = false) Category category, @RequestParam(name = "maxPrice", required = false) BigDecimal maxPrice, @PageableDefault(size = 20) Pageable pageable) {
-        return listingService.list(category, maxPrice, pageable).map(ListingResponseDto::from);
+    public Page<ListingResponseDto> list(
+            @RequestParam(name = "category", required = false) Category category,
+            @RequestParam(name = "maxPrice", required = false) BigDecimal maxPrice,
+            @PageableDefault(size = 20) Pageable pageable,
+            Principal principal) {
+        Long requestingUserId = principal == null
+                ? null
+                : userService.findByEmail(principal.getName()).getId();
+
+        return listingService.list(category, maxPrice, requestingUserId, pageable)
+                .map(ListingResponseDto::from);
     }
 
     @GetMapping("/{id}")
     public ListingResponseDto get(@PathVariable Long id, Principal principal) {
-        Long requestingUserId = userService.findByEmail(principal.getName()).getId();
+        Long requestingUserId = principal == null
+                ? null
+                : userService.findByEmail(principal.getName()).getId();
+
         Listing listing = listingService.findById(id, requestingUserId);
         return ListingResponseDto.from(listing);
     }
-
     @PutMapping("/{id}")
     public ListingResponseDto update(@PathVariable Long id, @Valid @RequestBody ListingRequestDto request, Principal principal) {
         Long requestingUserId = userService.findByEmail(principal.getName()).getId();

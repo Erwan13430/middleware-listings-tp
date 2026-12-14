@@ -25,7 +25,7 @@ public interface ListingService {
 
     Listing findById(Long id, Long requestingUserId);
 
-    Page<Listing> list(Category category, BigDecimal maxPrice, Pageable pageable);
+    Page<Listing> list(Category category, BigDecimal maxPrice, Long requestingUserId, Pageable pageable);
 
     Listing update(Long id, Long requestingUserId, ListingRequestDto dto);
 

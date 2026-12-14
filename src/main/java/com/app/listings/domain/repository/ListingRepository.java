@@ -19,12 +19,14 @@ import org.springframework.data.repository.query.Param;
 public interface ListingRepository extends JpaRepository<Listing, Long> {
     // TODO: add your specific queries.
     @Query("""
-            SELECT listing FROM Listing listing
-            WHERE (:category IS NULL OR listing.category = :category)
-              AND (:maxPrice IS NULL OR listing.price <= :maxPrice)
-            """)
+        SELECT listing FROM Listing listing
+        WHERE (listing.active = true OR listing.owner.id = :requestingUserId)
+          AND (:category IS NULL OR listing.category = :category)
+          AND (:maxPrice IS NULL OR listing.price <= :maxPrice)
+        """)
     Page<Listing> search(
             @Param("category") Category category,
             @Param("maxPrice") BigDecimal maxPrice,
+            @Param("requestingUserId") Long requestingUserId,
             Pageable pageable);
 }
