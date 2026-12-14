@@ -423,8 +423,8 @@ flowchart LR
 
 ### Verify
 
-- [ ] Bruno, folder `Step 2a - Create`: every test is green (the migration included)
-- [ ] Adminer, table `listing`, *Show structure*: the 7 V1 columns with the types of item 1
+- [x] Bruno, folder `Step 2a - Create`: every test is green (the migration included)
+- [x] Adminer, table `listing`, *Show structure*: the 7 V1 columns with the types of item 1
 
 <details>
 <summary><strong>If you are stuck</strong></summary>

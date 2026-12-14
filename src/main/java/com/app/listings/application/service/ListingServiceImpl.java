@@ -33,6 +33,7 @@ public class ListingServiceImpl implements ListingService {
                 .withPrice(dto.getPrice())
                 .withCategory(dto.getCategory())
                 .withOwner(userService.findById(ownerId))
+                // Keep the same timestamp precision when creating and reading a listing.
                 .withCreationDate(Instant.now().truncatedTo(ChronoUnit.MICROS))
                 .withActiveState(true);
 
