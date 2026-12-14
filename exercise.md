@@ -1220,8 +1220,8 @@ flowchart LR
 
 ### Verify
 
-- [ ] Bruno, folder `Step 6b - V2 contract`: every test is green (the V1 update that keeps the address included)
-- [ ] Swagger UI, list *Select a definition*: the two groups `listings-v1` and `listings-v2`, each with its own operations
+- [x] Bruno, folder `Step 6b - V2 contract`: every test is green (the V1 update that keeps the address included)
+- [x] Swagger UI, list *Select a definition*: the two groups `listings-v1` and `listings-v2`, each with its own operations
 
 <details>
 <summary><strong>If you are stuck</strong></summary>

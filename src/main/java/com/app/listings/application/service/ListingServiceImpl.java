@@ -18,6 +18,8 @@ import org.springframework.data.domain.Pageable;
 
 import org.springframework.security.access.AccessDeniedException;
 
+import com.app.listings.web.dto.ListingV2RequestDto;
+
 /**
  * ListingService implementation.
  * To be completed according to exercise.md (Steps 2-3 - CRUD & security,
@@ -45,6 +47,9 @@ public class ListingServiceImpl implements ListingService {
                 // Keep the same timestamp precision when creating and reading a listing.
                 .withCreationDate(Instant.now().truncatedTo(ChronoUnit.MICROS))
                 .withActiveState(true);
+        if (dto instanceof ListingV2RequestDto v2) {
+            applyV2Fields(listing, v2);
+        }
 
         return listingRepository.save(listing);
     }
@@ -77,6 +82,10 @@ public class ListingServiceImpl implements ListingService {
             listing.withActiveState(dto.getActive());
         }
 
+        if (dto instanceof ListingV2RequestDto v2) {
+            applyV2Fields(listing, v2);
+        }
+
         return listingRepository.save(listing);
     }
 
@@ -91,6 +100,30 @@ public class ListingServiceImpl implements ListingService {
     private void requireOwner(Listing listing, Long requestingUserId) {
         if (!listing.getOwner().getId().equals(requestingUserId)) {
             throw new AccessDeniedException("Only the owner can modify or delete this listing");
+        }
+    }
+
+    private void applyV2Fields(Listing listing, ListingV2RequestDto dto) {
+        if (dto.getNegotiable() != null) {
+            listing.withNegotiable(dto.getNegotiable());
+        }
+        if (dto.getStreetAddress() != null) {
+            listing.withStreetAddress(dto.getStreetAddress());
+        }
+        if (dto.getCity() != null) {
+            listing.withCity(dto.getCity());
+        }
+        if (dto.getPostalCode() != null) {
+            listing.withPostalCode(dto.getPostalCode());
+        }
+        if (dto.getCountry() != null) {
+            listing.withCountry(dto.getCountry());
+        }
+        if (dto.getLatitude() != null) {
+            listing.withLatitude(dto.getLatitude());
+        }
+        if (dto.getLongitude() != null) {
+            listing.withLongitude(dto.getLongitude());
         }
     }
 }

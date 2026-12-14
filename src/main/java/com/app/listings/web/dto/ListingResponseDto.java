@@ -22,7 +22,7 @@ public class ListingResponseDto {
     private final Category category;
     private final Instant creationDate;
 
-    private ListingResponseDto(Listing listing) {
+    protected ListingResponseDto(Listing listing) {
         this.id = listing.getId();
         this.title = listing.getTitle();
         this.description = listing.getDescription();
