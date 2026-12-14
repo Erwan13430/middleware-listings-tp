@@ -550,7 +550,7 @@ flowchart LR
 
 ### Verify
 
-- [ ] Bruno, folder `Step 2b - Read`: every test is green (the `GET` request follows the `Location` header of the `POST` request)
+- [x] Bruno, folder `Step 2b - Read`: every test is green (the `GET` request follows the `Location` header of the `POST` request)
 
 <details>
 <summary><strong>If you are stuck</strong></summary>
@@ -620,7 +620,7 @@ reusing the method `findById` gives the 404 of Step 2b with no new code.
 
 ### Verify
 
-- [ ] Bruno, folder `Step 2c - Update`: every test is green
+- [x] Bruno, folder `Step 2c - Update`: every test is green
 
 <details>
 <summary><strong>If you are stuck</strong></summary>

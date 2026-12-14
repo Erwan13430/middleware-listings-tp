@@ -51,9 +51,7 @@ public class ListingController {
         // Build the full URL so the client can follow the Location header to read the new listing.
         URI location = ServletUriComponentsBuilder.fromCurrentRequest().path("/{id}").buildAndExpand(listing.getId()).toUri();
 
-        return ResponseEntity.created(location)
-                .body(ListingResponseDto.from(listing));
-        //throw new UnsupportedOperationException("Not implemented yet");
+        return ResponseEntity.created(location).body(ListingResponseDto.from(listing));
     }
 
     @GetMapping
@@ -66,12 +64,13 @@ public class ListingController {
         Long requestingUserId = userService.findByEmail(principal.getName()).getId();
         Listing listing = listingService.findById(id, requestingUserId);
         return ListingResponseDto.from(listing);
-        // throw new UnsupportedOperationException("Not implemented yet");
     }
 
     @PutMapping("/{id}")
-    public ListingResponseDto update(@PathVariable Long id, @RequestBody ListingRequestDto request) {
-        throw new UnsupportedOperationException("Not implemented yet");
+    public ListingResponseDto update(@PathVariable Long id, @Valid @RequestBody ListingRequestDto request, Principal principal) {
+        Long requestingUserId = userService.findByEmail(principal.getName()).getId();
+        Listing listing = listingService.update(id, requestingUserId, request);
+        return ListingResponseDto.from(listing);
     }
 
     @DeleteMapping("/{id}")
