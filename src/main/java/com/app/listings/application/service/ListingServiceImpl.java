@@ -63,6 +63,7 @@ public class ListingServiceImpl implements ListingService {
 
     @Override
     public void delete(Long id, Long requestingUserId) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        Listing listing = findById(id, requestingUserId);
+        listingRepository.delete(listing);
     }
 }

@@ -74,7 +74,9 @@ public class ListingController {
     }
 
     @DeleteMapping("/{id}")
-    public void delete(@PathVariable Long id) {
-        throw new UnsupportedOperationException("Not implemented yet");
+    public ResponseEntity<Void> delete(@PathVariable Long id, Principal principal) {
+        Long requestingUserId = userService.findByEmail(principal.getName()).getId();
+        listingService.delete(id, requestingUserId);
+        return ResponseEntity.noContent().build();
     }
 }
