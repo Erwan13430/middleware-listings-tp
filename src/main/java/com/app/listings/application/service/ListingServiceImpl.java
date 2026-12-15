@@ -20,6 +20,9 @@ import org.springframework.security.access.AccessDeniedException;
 
 import com.app.listings.web.dto.ListingV2RequestDto;
 
+import io.micrometer.core.instrument.Counter;
+import io.micrometer.core.instrument.MeterRegistry;
+
 /**
  * ListingService implementation.
  * To be completed according to exercise.md (Steps 2-3 - CRUD & security,
@@ -30,10 +33,13 @@ public class ListingServiceImpl implements ListingService {
 
     private final ListingRepository listingRepository;
     private final UserService userService;
+    private final Counter creationsCounter;
 
-    public ListingServiceImpl(ListingRepository listingRepository, UserService userService) {
+    public ListingServiceImpl(ListingRepository listingRepository, UserService userService,MeterRegistry meterRegistry) {
         this.listingRepository = listingRepository;
         this.userService = userService;
+        this.creationsCounter = Counter.builder("listings.creations").register(meterRegistry);
+
     }
 
     @Override
@@ -51,7 +57,9 @@ public class ListingServiceImpl implements ListingService {
             applyV2Fields(listing, v2);
         }
 
-        return listingRepository.save(listing);
+        Listing savedListing = listingRepository.save(listing);
+        creationsCounter.increment();
+        return savedListing;
     }
 
 
