@@ -1355,8 +1355,8 @@ and alerts on it.
 
 ### Verify
 
-- [ ] Bruno, folder `Step 8 - Metrics`: every test is green
-- [ ] After a restart, the request `Counter exists` alone shows `0.0` ([`docs/verification.md` §4](docs/verification.md))
+- [x] Bruno, folder `Step 8 - Metrics`: every test is green
+- [x] After a restart, the request `Counter exists` alone shows `0.0` ([`docs/verification.md` §4](docs/verification.md))
 
 <details>
 <summary><strong>If you are stuck</strong></summary>
@@ -1489,12 +1489,12 @@ scratch.
 
 ### Final checks
 
-- [ ] `mvn clean verify` → `BUILD SUCCESS` ([`docs/verification.md` §5](docs/verification.md))
-- [ ] On a fresh database, Bruno: `Setup - accounts`, then every folder of the core steps (1, 2a-2e, 3, 5, 6a, 6b, 8) and of the bonus steps you did: every test is green; later steps must not have broken earlier ones
-- [ ] `grep -rnE "TODO|Not implemented|UnsupportedOperationException" src/main/java` → no output
-- [ ] Adminer, on a fresh database: the tables `app_user`, `listing`, `databasechangelog`, `databasechangeloglock`
-- [ ] `docker compose logs listings-api | grep -E " ERROR "` → no output since the last boot
-- [ ] The README covers the points of Build it, item 2
+- [x] `mvn clean verify` → `BUILD SUCCESS` ([`docs/verification.md` §5](docs/verification.md))
+- [x] On a fresh database, Bruno: `Setup - accounts`, then every folder of the core steps (1, 2a-2e, 3, 5, 6a, 6b, 8) and of the bonus steps you did: every test is green; later steps must not have broken earlier ones
+- [x] `grep -rnE "TODO|Not implemented|UnsupportedOperationException" src/main/java` → no output
+- [x] Adminer, on a fresh database: the tables `app_user`, `listing`, `databasechangelog`, `databasechangeloglock`
+- [x] `docker compose logs listings-api | grep -E " ERROR "` → no output since the last boot
+- [x] The README covers the points of Build it, item 2
 
 <details>
 <summary><strong>If you are stuck</strong></summary>

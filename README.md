@@ -366,3 +366,100 @@ Then rebuild (`docker compose up -d --build listings-api`).
 > carried by the JPA relation (`@ManyToOne owner`). You may add a database
 > foreign key in your `v1.0.2-listing.yaml` changeSet. Keep every migration
 > additive.
+
+## How to run
+
+From the project root, start the API and PostgreSQL with Docker Compose.
+
+```bash
+docker compose up --build -d
+```
+
+The API is available at `http://localhost:8080`. Swagger UI is available at
+`http://localhost:8080/swagger-ui/index.html`.
+
+To run the Bruno checks, open the collection, select the `local` environment,
+and run `Setup - accounts` before the relevant test folders.
+
+## API examples
+
+Run these examples in order in the same terminal. The registration example
+assumes Alice's email is available. If Alice already exists, skip registration
+and use her existing credentials in the following requests.
+
+```bash
+BASE_URL=http://localhost:8080
+
+# POST /auth/register — register Alice (201)
+curl -i -X POST "$BASE_URL/auth/register" \
+  -H 'Content-Type: application/json' \
+  -d '{"email":"alice@test.org","username":"alice","password":"secret123"}'
+
+# GET /auth/me — read the authenticated account (200)
+curl -i -u alice@test.org:secret123 "$BASE_URL/auth/me"
+
+# POST /listings — create a listing as Alice in V1 (201)
+curl -i -X POST "$BASE_URL/listings" \
+  -u alice@test.org:secret123 \
+  -H 'Content-Type: application/json' \
+  -d '{"title":"Bike","price":350,"category":"SPORTS"}'
+```
+
+Replace `1` with the `id` returned by `POST /listings`.
+
+```bash
+LISTING_ID=1
+
+# GET /listings — search public listings with filters and pagination (200)
+curl -i "$BASE_URL/listings?category=SPORTS&maxPrice=400&page=0&size=20"
+
+# GET /listings/{id} — read the listing in V1 (200)
+curl -i "$BASE_URL/listings/$LISTING_ID"
+
+# PUT /listings/{id} — update the listing as Alice in V2 (200)
+curl -i -X PUT "$BASE_URL/listings/$LISTING_ID?version=V2" \
+  -u alice@test.org:secret123 \
+  -H 'Content-Type: application/json' \
+  -d '{"title":"Bike","price":320,"category":"SPORTS","negotiable":true,"streetAddress":"10 Rue de Rivoli","city":"Paris","postalCode":"75004","country":"France"}'
+
+# GET /listings/{id} — read the V2 response as the owner (200)
+curl -i -u alice@test.org:secret123 \
+  "$BASE_URL/listings/$LISTING_ID?version=V2"
+
+# DELETE /listings/{id} — delete the listing as Alice (204)
+curl -i -X DELETE \
+  -u alice@test.org:secret123 \
+  "$BASE_URL/listings/$LISTING_ID"
+```
+
+## API versioning
+
+- Use `?version=V1` or `?version=V2` on `/listings` endpoints. Requests without the parameter use V1.
+- V1 responses include the `Deprecation` and `Sunset` headers.
+- In V2, `negotiable` is public. The owner can also see `active` and any address or coordinate fields that are set.
+- A V1 update preserves the V2 fields. A V2 update preserves a V2 field when it is omitted or sent as `null`.
+- An unsupported version returns `400` with a JSON problem detail containing `availableVersions`.
+
+The OpenAPI documents are available at `/v3/api-docs/listings-v1` and
+`/v3/api-docs/listings-v2`.
+
+## Metrics
+
+```bash
+curl -i http://localhost:8080/actuator/metrics/listings.creations
+```
+
+The `listings.creations` counter is registered at startup with the tag
+`application=listings`. It starts at zero, increases by one after each
+successful listing creation, and keeps the same value after a rejected creation.
+
+## Technical choices
+
+- **Liquibase** sets the database default for `listing.active` to `true` in a new `addDefaultValue` changeSet, preserving the original changeSet and the values of existing listings.
+- **Spring Security** uses stateless HTTP Basic authentication for protected operations.
+- **Spring Data JPA** applies filters and visibility rules before pagination.
+- **Versioned DTOs** define the fields accepted and returned by each API version.
+- **Spring MVC API versioning** routes requests using the `version` query parameter.
+- **Problem Details** provide a consistent JSON format for API errors.
+- **springdoc** publishes a separate OpenAPI document for each version.
+- **Micrometer** tracks successful listing creations through Spring Boot Actuator.

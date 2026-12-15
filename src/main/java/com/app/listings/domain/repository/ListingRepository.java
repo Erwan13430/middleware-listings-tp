@@ -17,7 +17,7 @@ import org.springframework.data.repository.query.Param;
  * active=false visibility, etc.) as needed by exercise.md Steps 2, 6 and 9.
  */
 public interface ListingRepository extends JpaRepository<Listing, Long> {
-    // TODO: add your specific queries.
+    // DONE: add your specific queries.
     @Query("""
         SELECT listing FROM Listing listing
         WHERE (listing.active = true OR listing.owner.id = :requestingUserId)

@@ -43,13 +43,11 @@ public class AuthController {
     public UserResponseDto register(@Valid @RequestBody UserRequestDto dto) {
         User user = userService.register(dto);
         return UserResponseDto.from(user);
-        // throw new UnsupportedOperationException("Not implemented yet - exercise.md Step 1");
     }
 
     @GetMapping("/me")
     public UserResponseDto me(Authentication auth) {
         User user = userService.findByEmail(auth.getName());
         return UserResponseDto.from(user);
-        //throw new UnsupportedOperationException("Not implemented yet - exercise.md Step 1");
     }
 }
