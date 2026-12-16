@@ -97,6 +97,10 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.POST, "/listings", "/listings/**").hasRole("SELLER")
                         .requestMatchers(HttpMethod.PUT, "/listings", "/listings/**").hasRole("SELLER")
                         .requestMatchers(HttpMethod.DELETE, "/listings", "/listings/**").hasRole("SELLER")
+                        .requestMatchers(HttpMethod.GET, "/mcp", "/mcp").hasRole("SELLER")
+                        .requestMatchers(HttpMethod.POST, "/mcp", "/mcp").hasRole("SELLER")
+                        .requestMatchers(HttpMethod.PUT, "/mcp", "/mcp").hasRole("SELLER")
+                        .requestMatchers(HttpMethod.DELETE, "/mcp", "/mcp").hasRole("SELLER")
                         .anyRequest().authenticated());
         return http.build();
     }
