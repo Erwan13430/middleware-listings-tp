@@ -3,11 +3,14 @@ package com.app.listings.ai.tools;
 import com.app.listings.application.service.ListingService;
 import com.app.listings.application.service.UserService;
 import com.app.listings.domain.Category;
+import com.app.listings.domain.entity.Listing;
+import com.app.listings.domain.exception.ResourceNotFoundException;
+import com.app.listings.web.dto.ListingRequestDto;
 import com.app.listings.web.dto.ListingResponseDto;
 import org.springframework.ai.tool.annotation.Tool;
 import org.springframework.ai.tool.annotation.ToolParam;
-import org.springframework.boot.actuate.endpoint.SecurityContext;
 import org.springframework.data.domain.Pageable;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Component;
@@ -47,6 +50,28 @@ public class ListingTools {
     private Long currentUserId() {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         return userService.findByEmail(authentication.getName()).getId();
+    }
+
+    @Tool(name = "change_listing_price", description = "Change the visible listings")
+    public String changeListingPrice(
+            @ToolParam(description = "The id of the listing to update") Long id,
+            @ToolParam(description = "The new price, must be greater than 0") BigDecimal newPrice) {
+        if (newPrice == null || newPrice.signum() <= 0) {
+            throw AiErrorMapper.invalidArgument("newPrice must be greater than 0");
+        }
+        Long requester = currentUserId();
+        try {
+            Listing listing = listingService.findById(id, requester);
+            ListingRequestDto dto = new ListingRequestDto()
+                    .withTitle(listing.getTitle())
+                    .withDescription(listing.getDescription())
+                    .withPrice(newPrice)
+                    .withCategory(listing.getCategory());
+            listingService.update(id, requester, dto);
+            return "OK new price " + newPrice;
+        } catch (ResourceNotFoundException | AccessDeniedException e) {
+            throw AiErrorMapper.toToolError(e);
+        }
     }
 
 }
