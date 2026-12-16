@@ -7,6 +7,12 @@ spring:
   application:
     name: listings
 
+  ai:
+    mcp:
+      server:
+        name: listings-api
+        protocol: MODERN
+
   # ---------------- Database (PostgreSQL) ----------------
   # Defaults target the docker-compose service `listings-postgres` (see
   # docker-compose.yml). The follow-up TPs (Keycloak / Monitoring) reuse the
@@ -81,3 +87,7 @@ listings:
     enabled: true
     endpoint: "https://nominatim.openstreetmap.org"
     timeout-ms: 3000
+
+  ai:
+    model: gemini-3.8-flash
+    timeout-ms: 10000
