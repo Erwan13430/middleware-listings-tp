@@ -88,6 +88,20 @@
             <artifactId>spring-security-test</artifactId>
             <scope>test</scope>
         </dependency>
+        <!-- (a) MCP server — Spring AI 2.1.0-RC2 (Boot-4 line, works with TP1's Boot 4.1.1):
+     the first line with the MCP 2026-07-28 revision (protocol MODERN) that Antigravity speaks -->
+        <dependency>
+            <groupId>org.springframework.ai</groupId>
+            <artifactId>spring-ai-starter-mcp-server-webmvc</artifactId>
+            <version>2.1.0-RC2</version>
+        </dependency>
+
+        <!-- (b) Google Gemini SDK — used by Steps 5-6 (BONUS) to call the model -->
+        <dependency>
+            <groupId>com.google.genai</groupId>
+            <artifactId>google-genai</artifactId>
+            <version>1.78.0</version>
+        </dependency>
 
     </dependencies>
 
