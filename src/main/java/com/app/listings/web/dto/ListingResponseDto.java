@@ -5,6 +5,8 @@ import java.time.Instant;
 
 import com.app.listings.domain.Category;
 import com.app.listings.domain.entity.Listing;
+import com.fasterxml.jackson.annotation.JsonInclude;
+
 /**
  * RESPONSE (output) DTO for a listing.
  * To be completed: fields, getters and fluent setters (returning `this`).
@@ -14,6 +16,7 @@ import com.app.listings.domain.entity.Listing;
  *  - a V2 DTO (V1 + negotiable; the private fields - active, address, geo -
  *    included only for the owner)
  */
+@JsonInclude(JsonInclude.Include.NON_NULL)
 public class ListingResponseDto {
     private final Long id;
     private final String title;
