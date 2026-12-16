@@ -423,8 +423,8 @@ flowchart LR
 
 ### Verify
 
-- [ ] Bruno, folder `Step 2a - Create`: every test is green (the migration included)
-- [ ] Adminer, table `listing`, *Show structure*: the 7 V1 columns with the types of item 1
+- [x] Bruno, folder `Step 2a - Create`: every test is green (the migration included)
+- [x] Adminer, table `listing`, *Show structure*: the 7 V1 columns with the types of item 1
 
 <details>
 <summary><strong>If you are stuck</strong></summary>
@@ -550,7 +550,7 @@ flowchart LR
 
 ### Verify
 
-- [ ] Bruno, folder `Step 2b - Read`: every test is green (the `GET` request follows the `Location` header of the `POST` request)
+- [x] Bruno, folder `Step 2b - Read`: every test is green (the `GET` request follows the `Location` header of the `POST` request)
 
 <details>
 <summary><strong>If you are stuck</strong></summary>
@@ -620,7 +620,7 @@ reusing the method `findById` gives the 404 of Step 2b with no new code.
 
 ### Verify
 
-- [ ] Bruno, folder `Step 2c - Update`: every test is green
+- [x] Bruno, folder `Step 2c - Update`: every test is green
 
 <details>
 <summary><strong>If you are stuck</strong></summary>
@@ -669,7 +669,7 @@ APIs answer 204 again, both choices exist.
 
 ### Verify
 
-- [ ] Bruno, folder `Step 2d - Delete`: every test is green
+- [x] Bruno, folder `Step 2d - Delete`: every test is green
 
 <details>
 <summary><strong>If you are stuck</strong></summary>
@@ -739,7 +739,7 @@ flowchart LR
 
 ### Verify
 
-- [ ] Bruno, folder `Step 2e - Search`: every test is green
+- [x] Bruno, folder `Step 2e - Search`: every test is green
 
 <details>
 <summary><strong>If you are stuck</strong></summary>
@@ -860,8 +860,8 @@ flowchart LR
 
 ### Verify
 
-- [ ] Bruno, folder `Step 3 - Access rules`: every test is green (one request per cell of the table, the hidden listing, no session cookie)
-- [ ] Bruno, folders `Step 2a - Create` to `Step 2e - Search`: still green (they run as alice, the owner)
+- [x] Bruno, folder `Step 3 - Access rules`: every test is green (one request per cell of the table, the hidden listing, no session cookie)
+- [x] Bruno, folders `Step 2a - Create` to `Step 2e - Search`: still green (they run as alice, the owner)
 
 <details>
 <summary><strong>If you are stuck</strong></summary>
@@ -1037,9 +1037,9 @@ flowchart LR
 
 ### Verify
 
-- [ ] Bruno, folder `Step 5 - V2 columns`: every test is green
-- [ ] Adminer, table `listing`, *Show structure*: the 7 new columns, all nullable
-- [ ] Restart on the existing data, then the Bruno folders `Step 2a` to `Step 3` are still green ([`docs/verification.md` §2](docs/verification.md))
+- [x] Bruno, folder `Step 5 - V2 columns`: every test is green
+- [x] Adminer, table `listing`, *Show structure*: the 7 new columns, all nullable
+- [x] Restart on the existing data, then the Bruno folders `Step 2a` to `Step 3` are still green ([`docs/verification.md` §2](docs/verification.md))
 
 <details>
 <summary><strong>If you are stuck</strong></summary>
@@ -1108,7 +1108,7 @@ deprecation headers tell V1 clients, in a machine-readable way, when V1 ends.
 
 ### Verify
 
-- [ ] Bruno, folder `Step 6a - Versioning`: every test is green (`Unknown version - 400`: `?version=V99` → **400**, a problem detail with `availableVersions`)
+- [x] Bruno, folder `Step 6a - Versioning`: every test is green (`Unknown version - 400`: `?version=V99` → **400**, a problem detail with `availableVersions`)
 
 <details>
 <summary><strong>If you are stuck</strong></summary>
@@ -1220,8 +1220,8 @@ flowchart LR
 
 ### Verify
 
-- [ ] Bruno, folder `Step 6b - V2 contract`: every test is green (the V1 update that keeps the address included)
-- [ ] Swagger UI, list *Select a definition*: the two groups `listings-v1` and `listings-v2`, each with its own operations
+- [x] Bruno, folder `Step 6b - V2 contract`: every test is green (the V1 update that keeps the address included)
+- [x] Swagger UI, list *Select a definition*: the two groups `listings-v1` and `listings-v2`, each with its own operations
 
 <details>
 <summary><strong>If you are stuck</strong></summary>
@@ -1355,8 +1355,8 @@ and alerts on it.
 
 ### Verify
 
-- [ ] Bruno, folder `Step 8 - Metrics`: every test is green
-- [ ] After a restart, the request `Counter exists` alone shows `0.0` ([`docs/verification.md` §4](docs/verification.md))
+- [x] Bruno, folder `Step 8 - Metrics`: every test is green
+- [x] After a restart, the request `Counter exists` alone shows `0.0` ([`docs/verification.md` §4](docs/verification.md))
 
 <details>
 <summary><strong>If you are stuck</strong></summary>
@@ -1489,12 +1489,12 @@ scratch.
 
 ### Final checks
 
-- [ ] `mvn clean verify` → `BUILD SUCCESS` ([`docs/verification.md` §5](docs/verification.md))
-- [ ] On a fresh database, Bruno: `Setup - accounts`, then every folder of the core steps (1, 2a-2e, 3, 5, 6a, 6b, 8) and of the bonus steps you did: every test is green; later steps must not have broken earlier ones
-- [ ] `grep -rnE "TODO|Not implemented|UnsupportedOperationException" src/main/java` → no output
-- [ ] Adminer, on a fresh database: the tables `app_user`, `listing`, `databasechangelog`, `databasechangeloglock`
-- [ ] `docker compose logs listings-api | grep -E " ERROR "` → no output since the last boot
-- [ ] The README covers the points of Build it, item 2
+- [x] `mvn clean verify` → `BUILD SUCCESS` ([`docs/verification.md` §5](docs/verification.md))
+- [x] On a fresh database, Bruno: `Setup - accounts`, then every folder of the core steps (1, 2a-2e, 3, 5, 6a, 6b, 8) and of the bonus steps you did: every test is green; later steps must not have broken earlier ones
+- [x] `grep -rnE "TODO|Not implemented|UnsupportedOperationException" src/main/java` → no output
+- [x] Adminer, on a fresh database: the tables `app_user`, `listing`, `databasechangelog`, `databasechangeloglock`
+- [x] `docker compose logs listings-api | grep -E " ERROR "` → no output since the last boot
+- [x] The README covers the points of Build it, item 2
 
 <details>
 <summary><strong>If you are stuck</strong></summary>

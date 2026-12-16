@@ -51,3 +51,16 @@ databaseChangeLog:
                     nullable: false
                     # uniqueness is enforced by UserServiceImpl (409); a DB unique
                     # constraint is optional, in a NEW changeSet (never here)
+  # In the first changeSet, defaultValueBoolean was placed under constraints,
+  # so the active column was created without a default.
+  # This sets active to true when a new listing is added without specifying it.
+  # Existing listings keep their current value.
+  - changeSet:
+      id: v1.0.2-2
+      author: Tounes-3220
+      changes:
+        - addDefaultValue:
+            tableName: listing
+            columnName: active
+            columnDataType: BOOLEAN
+            defaultValueBoolean: true
